@@ -1,0 +1,284 @@
+/* ===== БАЗА ===== */
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(circle at 15% 10%, rgba(0, 255, 0, 0.10), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(0, 255, 180, 0.10), transparent 45%),
+        #050505;
+    color: #00ff00;
+    font-family: 'Courier New', Consolas, monospace;
+    padding: 18px;
+}
+
+/* скан-линии поверх фона */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 0, 0.035) 0px,
+        rgba(0, 255, 0, 0.035) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+.wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== КЛАСС ИЗ ШТАБА (style.css, репозиторий digital-agency, стр. 407) ===== */
+.widget-cyber {
+    margin: 14px 0; padding: 18px 20px;
+    background: #000000;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #00ff00, inset 0 0 12px rgba(0, 255, 0, 0.25);
+    color: #00ff00;
+    font-family: 'Courier New', Consolas, monospace;
+    line-height: 1.55;
+}
+.widget-cyber h1, .widget-cyber h2, .widget-cyber h3 {
+    margin: 0 0 10px;
+    color: #00ff00;
+    text-shadow: 0 0 8px #00ff00;
+}
+
+.ai-widget.widget-cyber { animation: neonPulse 4s ease-in-out infinite; }
+
+@keyframes neonPulse {
+    0%, 100% { box-shadow: 0 0 12px #00ff00, inset 0 0 12px rgba(0, 255, 0, 0.25); }
+    50%      { box-shadow: 0 0 22px #00ff00, inset 0 0 18px rgba(0, 255, 0, 0.35); }
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+.widget-cyber h1 {
+    font-size: 26px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+}
+
+.sub {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: rgba(0, 255, 0, 0.55);
+    letter-spacing: 1px;
+}
+
+/* ===== ТАЙМЕР ===== */
+.timer-box {
+    text-align: center;
+    border-top: 1px dashed rgba(0, 255, 0, 0.35);
+    padding-top: 14px;
+}
+
+.timer {
+    font-size: 60px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #00ff00;
+    text-shadow: 0 0 14px #00ff00, 0 0 34px rgba(0, 255, 0, 0.6);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer.done {
+    color: #ff3b3b;
+    text-shadow: 0 0 14px #ff3b3b, 0 0 34px rgba(255, 59, 59, 0.6);
+}
+
+.timer-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-mode { margin-top: 12px; }
+
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    border-radius: 20px;
+    color: rgba(0, 255, 0, 0.8);
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: transparent;
+    transition: all 0.15s ease;
+}
+
+.btn-green {
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+}
+
+.btn-green:hover {
+    background: #00ff00;
+    color: #000000;
+    box-shadow: 0 0 18px #00ff00;
+}
+
+.btn-green:active { transform: scale(0.96); }
+
+.btn-dim {
+    color: rgba(0, 255, 0, 0.6);
+    border: 2px solid rgba(0, 255, 0, 0.35);
+}
+
+.btn-dim:hover {
+    color: #00ff00;
+    border-color: #00ff00;
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.6);
+}
+
+/* ===== ВВОД ===== */
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 14px;
+    color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+    border: 2px solid rgba(0, 255, 0, 0.4);
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+#taskInput::placeholder { color: rgba(0, 255, 0, 0.35); }
+
+#taskInput:focus {
+    border-color: #00ff00;
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.5);
+    background: rgba(0, 255, 0, 0.09);
+}
+
+/* ===== СПИСОК ЗАДАЧ ===== */
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    border-radius: 6px;
+    background: rgba(0, 255, 0, 0.04);
+    transition: all 0.15s ease;
+}
+
+.task-item:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.35);
+    background: rgba(0, 255, 0, 0.08);
+}
+
+.task-item.done { opacity: 0.55; }
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: rgba(0, 255, 0, 0.6);
+}
+
+.task-check {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    cursor: pointer;
+    accent-color: #00ff00;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.del-btn {
+    flex: 0 0 auto;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    padding: 6px 9px;
+    background: transparent;
+    color: #00ff00;
+    border: 1px solid rgba(0, 255, 0, 0.35);
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.del-btn:hover {
+    color: #ff3b3b;
+    border-color: #ff3b3b;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.6);
+}
+
+.empty {
+    font-size: 12px;
+    color: rgba(0, 255, 0, 0.4);
+    text-align: center;
+    margin: 14px 0;
+}
+
+/* ===== СТАТИСТИКА ===== */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(0, 255, 0, 0.6);
+    border-top: 1px dashed rgba(0, 255, 0, 0.3);
+    padding-top: 12px;
+    margin-top: 16px;
+}
+
+.stats b { color: #00ff00; text-shadow: 0 0 8px #00ff00; }
+
+/* ===== ТЕЛЕФОН ===== */
+@media (max-width: 480px) {
+    body { padding: 10px; }
+    .widget-cyber { padding: 14px 12px; }
+    .widget-cyber h1 { font-size: 20px; letter-spacing: 2px; }
+    .timer { font-size: 46px; }
+    .input-row { flex-wrap: wrap; }
+    #taskInput { flex: 1 1 100%; }
+    #addBtn { flex: 1 1 100%; }
+}
