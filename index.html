@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НЕОН · Трекер задач + Помодоро</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="ai-widget widget-cyber">
+    <h1>◤ NEO-TASKS ◢</h1>
+    <p class="sub">&gt; неоновый трекер задач // помодоро 25:00</p>
+
+    <!-- ⏱ ТАЙМЕР -->
+    <div class="timer-box">
+      <div id="timer" class="timer">25:00</div>
+      <div class="timer-btns">
+        <button id="startBtn" class="btn btn-green">▶ СТАРТ</button>
+        <button id="resetBtn" class="btn btn-dim">⟲ СБРОС</button>
+      </div>
+      <div class="timer-mode">
+        <span id="modeLabel" class="badge">ФОКУС 25 МИН</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-widget widget-cyber">
+    <h2>▸ ЗАДАЧИ</h2>
+
+    <div class="input-row">
+      <input id="taskInput" type="text" placeholder="что нужно сделать?" autocomplete="off">
+      <button id="addBtn" class="btn btn-green">+ ДОБАВИТЬ</button>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <p id="emptyMsg" class="empty">// список пуст. добавь первую задачу</p>
+
+    <div class="stats">
+      <span>ВСЕГО: <b id="statTotal">0</b></span>
+      <span>ГОТОВО: <b id="statDone">0</b></span>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
